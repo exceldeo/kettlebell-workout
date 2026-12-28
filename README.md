@@ -1,5 +1,7 @@
 # Kettlebell Workout App
 
+<img src="icons/icon.svg" width="96" height="96" alt="App icon: a purple kettlebell marked 8">
+
 A one-page workout guide for an 8 kg kettlebell routine. It shows today's workout (Push Day or Pull Day),
 then walks through it one movement at a time, with a looping video of each movement.
 
@@ -8,8 +10,8 @@ The app is a single file, `index.html`, with no build step and no dependencies. 
 
 ## Run it
 
-Open `index.html` in a browser. It needs the `videos/` folder next to it and nothing else (no install, no
-server, works offline).
+Open `index.html` in a browser. It needs the `videos/` and `icons/` folders next to it and nothing else (no
+install, no server, works offline).
 
 ## The rules the app follows
 
@@ -44,6 +46,11 @@ video loads).
 ```
 index.html            the whole app: styles, markup, script
 videos/               8 clips (.mp4) + 8 posters (.jpg), generated, but kept in the repo because the app loads them
+icons/                the app icon
+  icon.svg              the source drawing, and the browser tab icon
+  icon-32.png           tab icon for browsers that do not take an SVG one
+  apple-touch-icon.png  180 px, for "Add to Home Screen" on phones
+  icon-512.png          large copy for anywhere else an image is needed
 remotion/             the project that generates videos/
   src/Root.tsx          one <Composition> per movement
   src/MovementClip.tsx  scene: camera, lights, floor, rep timing
@@ -88,6 +95,11 @@ rule ("Odd dates are Push, even dates are Pull." and the "Odd dates" / "Even dat
 4. `index.html`: add a variant to `DAYS` whose `clip` is that file name.
 
 Then render it.
+
+**Change the icon.** Edit `icons/icon.svg`, then export it again as PNG: `icon-32.png` and `icon-512.png` as
+it is (transparent corners), and `apple-touch-icon.png` at 180 px with a square tile (remove `rx` from
+`tile-shape` and delete `tile-edge`), because phones round the corners themselves. The mark in the app's
+header is the same kettlebell copied into `index.html`, so copy changes to its shape there too.
 
 **Use different footage for a movement.** Put an `.mp4` and a `.jpg` with the same file name in `videos/`.
 Square video fits best. `npm run render` would overwrite it, so render only the other clips by name.

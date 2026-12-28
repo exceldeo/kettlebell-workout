@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>8kg Kettlebell Routine</title>
+  <!-- Source of the PNGs in this folder. Colours follow the app: tile = bg, bell = accent, handle = accent-hi. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#262633"/>
+      <stop offset="1" stop-color="#0e0e12"/>
+    </linearGradient>
+    <radialGradient id="bell" cx=".36" cy=".28" r=".85">
+      <stop offset="0" stop-color="#bd80de"/>
+      <stop offset=".5" stop-color="#9b59b6"/>
+      <stop offset="1" stop-color="#753a94"/>
+    </radialGradient>
+    <linearGradient id="grip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6b8ee"/>
+      <stop offset="1" stop-color="#b287d6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Tile -->
+  <rect id="tile-shape" width="512" height="512" rx="116" fill="url(#tile)"/>
+  <rect id="tile-edge" x="3" y="3" width="506" height="506" rx="113" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="6"/>
+
+  <!-- Kettlebell: floor shadow, handle, body, and the 8 for 8 kg -->
+  <ellipse cx="256" cy="447" rx="110" ry="11" opacity=".4"/>
+  <path d="M196 246 168 146Q152.6 91 206 91H306Q359.4 91 344 146L316 246" fill="none" stroke="url(#grip)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M195.9 435A128 128 0 1 1 316.1 435Z" fill="url(#bell)" stroke="url(#bell)" stroke-width="12" stroke-linejoin="round"/>
+  <g fill="none" stroke="#f4ecfb" stroke-width="14">
+    <circle cx="256" cy="289" r="22"/>
+    <circle cx="256" cy="338" r="27"/>
+  </g>
+</svg>
