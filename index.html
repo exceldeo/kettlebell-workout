@@ -1,433 +1,547 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0e0e12">
     <title>8kg Kettlebell Routine</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        darkBg: '#121212',
-                        cardBg: '#1e1e1e',
-                        kbPurple: '#9b59b6',
-                        kbPurpleHover: '#8e44ad',
-                        restColor: '#f39c12'
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        /* Progress ring animations and styling */
-        .progress-ring__circle {
-            transition: stroke-dashoffset 1s linear;
-            transform: rotate(-90deg);
-            transform-origin: 50% 50%;
+        :root {
+            --bg: #0e0e12;
+            --surface: #17171d;
+            --raised: #20202a;
+            --line: #2c2c38;
+            --text: #f3f3f7;
+            --muted: #9a9aab;
+            --accent: #9b59b6;
+            --accent-hi: #c39be0;
+            --muscle: #ff6b4a;
+            --clip: #131319; /* backdrop colour of the movement videos */
         }
-        
-        .image-container {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background-color: #ffffff; /* White background for 3D models */
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            background: #08080b;
+            color: var(--text);
+            font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+        [hidden] { display: none !important; }
+        button {
+            font: inherit;
+            color: inherit;
+            border: 0;
+            background: none;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        button:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
+
+        .app {
+            max-width: 440px;
+            height: 100vh;
+            height: 100dvh;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 56px;
+            padding: 0 20px;
+            border-bottom: 1px solid var(--line);
+        }
+        .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: .01em; }
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            margin-right: -8px;
+            border-radius: 12px;
+            color: var(--muted);
+            font-size: 18px;
+        }
+        .icon-btn:hover { background: var(--raised); color: var(--text); }
+
+        .view { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 20px; }
+
+        /* Shared pieces */
+        .eyebrow {
+            margin: 0;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
-        }
-
-        .exercise-image {
             width: 100%;
-            height: 100%;
-            object-fit: contain; /* Ensures the whole anatomy is visible */
-            transition: opacity 0.3s ease;
+            min-height: 54px;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 700;
+            transition: transform .08s, background .15s;
         }
+        .btn:active:not(:disabled) { transform: scale(.98); }
+        .btn.primary { background: var(--accent); color: #fff; }
+        .btn.primary:hover { background: #a665c1; }
+        .btn.ghost { background: var(--raised); border: 1px solid var(--line); }
+        .btn.ghost:hover:not(:disabled) { background: #272733; }
+        .btn:disabled { opacity: .35; cursor: default; }
 
-        .rest-phase .exercise-image {
-            opacity: 0.3;
-            filter: grayscale(100%);
+        /* Home */
+        #view-home { overflow-y: auto; gap: 14px; }
+        #view-home h1 {
+            margin: 6px 0 4px;
+            font-size: 34px;
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -.02em;
+        }
+        #view-home h1 em { font-style: normal; color: var(--accent-hi); }
+        .rule { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+        .card {
+            padding: 18px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+        }
+        .card.today {
+            border-color: rgba(155, 89, 182, .6);
+            box-shadow: 0 18px 40px -22px rgba(155, 89, 182, .6);
+        }
+        .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .card-title { font-size: 20px; font-weight: 800; }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            background: var(--raised);
+            color: var(--muted);
+        }
+        .card.today .badge { background: var(--accent); color: #fff; }
+        .moves { list-style: none; margin: 0 0 12px; padding: 0; }
+        .moves li { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+        .moves .num { width: 12px; font-size: 13px; color: var(--muted); }
+        .moves .nm { flex: 1; font-weight: 600; }
+        .moves .tg { font-size: 13px; color: var(--muted); white-space: nowrap; }
+        .foot { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+        .card.other .card-title, .card.other .nm { color: #c9c9d4; }
+
+        /* Workout */
+        /* Scrolls only when the screen is too short to fit everything, e.g. a phone held sideways. */
+        #view-workout { padding: 14px 20px calc(16px + env(safe-area-inset-bottom)); overflow-y: auto; }
+        #view-workout > * { flex-shrink: 0; }
+        .wk-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .wk-meta b { color: var(--text); }
+        .progress { display: flex; gap: 10px; margin-bottom: 14px; }
+        .progress .rd { flex: 1; display: flex; gap: 3px; }
+        .progress .sg { flex: 1; height: 5px; border-radius: 3px; background: var(--raised); transition: background .25s; }
+        .progress .sg.done { background: rgba(155, 89, 182, .6); }
+        .progress .sg.now { background: var(--accent-hi); }
+
+        /* The movement video sits in the largest square that fits the space left over. */
+        .stage {
+            flex: 1 1 0;
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            container-type: size;
+        }
+        .clip {
+            position: relative;
+            height: 100%;
+            aspect-ratio: 1;
+            max-width: 100%;
+            background: var(--clip);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            overflow: hidden;
+        }
+        @supports (width: 1cqw) {
+            .clip { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); max-width: none; }
+        }
+        .clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .chip {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 11px 5px 9px;
+            border-radius: 999px;
+            background: rgba(255, 107, 74, .12);
+            color: #ff9079;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .03em;
+        }
+        .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--muscle); }
+
+        .variants {
+            display: flex;
+            gap: 4px;
+            margin-top: 12px;
+            padding: 4px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+        .variants button { flex: 1; min-height: 38px; border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+        .variants button[aria-pressed="true"] { background: var(--raised); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+
+        .info { margin-top: 14px; min-height: 104px; }
+        .info h2 { margin: 0 0 6px; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+        .info p { margin: 0; font-size: 15px; color: var(--muted); }
+        .upnext { margin: 10px 0; font-size: 13px; color: var(--muted); }
+        .upnext b { color: var(--text); font-weight: 600; }
+        .controls { display: flex; gap: 10px; }
+        .controls .back { flex: 1; }
+        .controls .next { flex: 1.6; }
+
+        @keyframes in-r { from { opacity: 0; transform: translateX(18px); } }
+        @keyframes in-l { from { opacity: 0; transform: translateX(-18px); } }
+        .swap-r { animation: in-r .26s ease-out; }
+        .swap-l { animation: in-l .26s ease-out; }
+
+        /* Done */
+        #view-done { align-items: center; justify-content: center; text-align: center; gap: 10px; }
+        #view-done .tick {
+            display: grid;
+            place-items: center;
+            width: 88px;
+            height: 88px;
+            margin-bottom: 10px;
+            border-radius: 50%;
+            background: rgba(155, 89, 182, .16);
+            border: 1px solid rgba(155, 89, 182, .5);
+        }
+        #view-done h2 { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
+        #view-done p { margin: 0 0 22px; color: var(--muted); }
+
+        /* The movement video keeps playing (it is the content); only the UI flourishes stop. */
+        @media (prefers-reduced-motion: reduce) {
+            .swap-r, .swap-l { animation: none; }
+            .btn, .progress .sg { transition: none; }
         }
     </style>
 </head>
-<body class="bg-darkBg text-gray-200 font-sans min-h-screen flex flex-col items-center selection:bg-kbPurple selection:text-white">
+<body>
 
-    <!-- App Container -->
-    <div class="w-full max-w-md mx-auto h-screen flex flex-col relative overflow-hidden bg-cardBg shadow-2xl">
-        
-        <!-- Header -->
-        <header class="pt-6 pb-4 px-6 border-b border-gray-800 bg-darkBg/90 backdrop-blur-md z-10 flex justify-between items-center">
-            <h1 class="text-xl font-bold text-white tracking-wide flex items-center gap-2">
-                <span class="text-kbPurple">🟣</span> 8kg KB Routine
-            </h1>
+    <div class="app">
+
+        <header class="bar">
+            <div class="brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8.2 10.5C7 4.5 17 4.5 15.8 10.5" fill="none" stroke="#c39be0" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="12" cy="15" r="7" fill="#9b59b6"/>
+                </svg>
+                8kg KB Routine
+            </div>
+            <button id="btn-exit" class="icon-btn" aria-label="End workout and go back to home" hidden>✕</button>
         </header>
 
-        <!-- View 1: Setup / Home -->
-        <main id="view-setup" class="flex-grow flex flex-col justify-center px-6 py-8 space-y-8 overflow-y-auto">
-            <div class="text-center space-y-2">
-                <h2 class="text-3xl font-black text-white">Select Workout</h2>
-                <p class="text-sm text-gray-400">15-Minute HIIT • 40s Work / 20s Rest • 4 Rounds</p>
+        <!-- View 1: Home (filled in by renderHome) -->
+        <main id="view-home" class="view"></main>
+
+        <!-- View 2: Workout -->
+        <main id="view-workout" class="view" hidden>
+            <div class="wk-meta">
+                <span id="wk-round"></span>
+                <span id="wk-move"></span>
+            </div>
+            <div id="wk-progress" class="progress" aria-hidden="true"></div>
+
+            <div class="stage">
+                <div id="wk-clip" class="clip">
+                    <video id="wk-video" muted loop playsinline autoplay preload="auto"></video>
+                    <span class="chip"><i></i><span id="wk-target"></span></span>
+                </div>
             </div>
 
-            <div class="space-y-4">
-                <!-- Workout A Card -->
-                <button onclick="startWorkout('A')" class="w-full group relative bg-gray-900 border border-gray-700 hover:border-kbPurple p-5 rounded-2xl text-left transition-all shadow-lg block">
-                    <div class="flex justify-between items-center mb-3">
-                        <span class="text-sm font-bold uppercase tracking-widest text-kbPurple bg-kbPurple/10 px-3 py-1 rounded-full">Workout A</span>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-1 group-hover:text-kbPurple transition-colors">Push & Core</h3>
-                    <ul class="text-sm text-gray-400 list-disc list-inside space-y-1">
-                        <li>Goblet Squats</li>
-                        <li>Single-Arm Floor Press</li>
-                        <li>Single-Arm Overhead Press</li>
-                        <li>Russian Twists</li>
-                    </ul>
-                </button>
+            <div id="wk-variants" class="variants" hidden></div>
 
-                <!-- Workout B Card -->
-                <button onclick="startWorkout('B')" class="w-full group relative bg-gray-900 border border-gray-700 hover:border-kbPurple p-5 rounded-2xl text-left transition-all shadow-lg block">
-                    <div class="flex justify-between items-center mb-3">
-                        <span class="text-sm font-bold uppercase tracking-widest text-kbPurple bg-kbPurple/10 px-3 py-1 rounded-full">Workout B</span>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-1 group-hover:text-kbPurple transition-colors">Pull & Hinge</h3>
-                    <ul class="text-sm text-gray-400 list-disc list-inside space-y-1">
-                        <li>Single-Arm Rows</li>
-                        <li>Romanian Deadlifts (RDL)</li>
-                        <li>Halos</li>
-                        <li>Kettlebell Swings</li>
-                    </ul>
-                </button>
+            <div id="wk-info" class="info">
+                <h2 id="wk-name"></h2>
+                <p id="wk-cue"></p>
+            </div>
+
+            <p id="wk-upnext" class="upnext"></p>
+            <div class="controls">
+                <button id="btn-back" class="btn ghost back">← Back</button>
+                <button id="btn-next" class="btn primary next">Next →</button>
             </div>
         </main>
 
-        <!-- View 2: Active Workout -->
-        <main id="view-workout" class="hidden flex-grow flex flex-col px-6 py-6 pb-28 overflow-y-auto">
-            
-            <!-- Status Bar -->
-            <div class="flex justify-between items-center mb-6">
-                <div class="bg-gray-900 border border-gray-800 rounded-lg px-4 py-2 text-center w-24">
-                    <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold">Round</p>
-                    <p id="round-display" class="text-xl font-black text-white">1 / 4</p>
-                </div>
-                <div class="bg-gray-900 border border-gray-800 rounded-lg px-4 py-2 text-center w-24">
-                    <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold">Exercise</p>
-                    <p id="exercise-num-display" class="text-xl font-black text-white">1 / 4</p>
-                </div>
+        <!-- View 3: Done -->
+        <main id="view-done" class="view" hidden>
+            <div class="tick">
+                <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#c39be0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
             </div>
-
-            <!-- Main Display Area -->
-            <div class="flex-grow flex flex-col items-center justify-center text-center">
-                
-                <!-- Phase Indicator -->
-                <div id="phase-badge" class="mb-4 text-sm font-black uppercase tracking-widest px-6 py-1.5 rounded-full bg-kbPurple text-white shadow-[0_0_15px_rgba(155,89,182,0.5)] transition-all">
-                    GET READY
-                </div>
-
-                <!-- Timer & Image Container -->
-                <div id="timer-container" class="relative w-56 h-56 mb-6 flex items-center justify-center rounded-full bg-gray-900">
-                    
-                    <!-- Timer Progress Ring -->
-                    <svg class="absolute top-0 left-0 w-full h-full z-20 pointer-events-none drop-shadow-xl" viewBox="0 0 100 100">
-                        <!-- Track -->
-                        <circle class="text-gray-800 stroke-current" stroke-width="4" cx="50" cy="50" r="48" fill="transparent"></circle>
-                        <!-- Progress -->
-                        <circle id="timer-ring" class="text-kbPurple stroke-current progress-ring__circle" stroke-width="4" stroke-linecap="round" cx="50" cy="50" r="48" fill="transparent" stroke-dasharray="301.59" stroke-dashoffset="0"></circle>
-                    </svg>
-                    
-                    <!-- Dynamic Image -->
-                    <div class="absolute inset-2 z-10">
-                        <div class="image-container">
-                            <img id="exercise-img" src="" alt="Exercise Demonstration" class="exercise-image">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Exercise Info -->
-                <h2 id="current-exercise-name" class="text-3xl font-black text-white mb-2">Exercise Name</h2>
-                <p id="current-exercise-desc" class="text-gray-400 text-sm h-10 px-4">Description of the exercise goes here.</p>
-
-                <!-- Big Timer -->
-                <div class="mt-2">
-                    <span id="time-display" class="text-7xl font-black tabular-nums tracking-tighter text-white drop-shadow-md">40</span>
-                </div>
-                
-                <!-- Next Up Indicator -->
-                <div id="next-up-container" class="mt-4 opacity-0 transition-opacity text-gray-400 text-sm font-medium">
-                    Next: <span id="next-up-name" class="text-white font-bold">Next Exercise</span>
-                </div>
-            </div>
-
-            <!-- Controls Toolbar (Fixed Bottom) -->
-            <div class="absolute bottom-0 left-0 w-full bg-gray-900 border-t border-gray-800 p-4 grid grid-cols-4 gap-3">
-                <!-- Reset -->
-                <button onclick="resetApp()" class="col-span-1 bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold py-3 rounded-xl transition-colors flex items-center justify-center">
-                    ⏹️
-                </button>
-                
-                <!-- Play/Pause -->
-                <button id="play-pause-btn" onclick="togglePause()" class="col-span-2 bg-kbPurple hover:bg-kbPurpleHover text-white font-bold py-3 rounded-xl shadow-[0_4px_14px_rgba(155,89,182,0.39)] transition-colors flex items-center justify-center gap-2">
-                    <span id="play-pause-icon">▶️</span>
-                    <span id="play-pause-text">Start</span>
-                </button>
-
-                <!-- Skip -->
-                <button onclick="skipPhase()" class="col-span-1 bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold py-3 rounded-xl transition-colors flex items-center justify-center">
-                    ⏭️
-                </button>
-            </div>
-        </main>
-
-        <!-- View 3: Complete -->
-        <main id="view-complete" class="hidden flex-grow flex flex-col items-center justify-center p-6 text-center space-y-6">
-            <div class="w-24 h-24 bg-kbPurple/20 rounded-full flex items-center justify-center mb-4 border border-kbPurple/50">
-                <span class="text-5xl">🏆</span>
-            </div>
-            <h2 class="text-4xl font-black text-white">Workout Complete!</h2>
-            <p class="text-gray-400">Awesome job. 15 minutes of solid muscle building with your 8kg kettlebell.</p>
-            <button onclick="resetApp()" class="w-full bg-kbPurple hover:bg-kbPurpleHover text-white font-bold py-4 rounded-xl transition-colors mt-8 shadow-lg">
-                Back to Home
-            </button>
+            <h2 id="done-title"></h2>
+            <p id="done-sub"></p>
+            <button id="btn-home" class="btn primary">Back to home</button>
         </main>
 
     </div>
 
-    <!-- Application Logic -->
     <script>
-        // Exercise Data mapped to requested filenames
-        const workouts = {
-            A: [
-                { name: "Goblet Squat", imgSrc: "image_b886e4.jpg", desc: "Hold kettlebell by horns at chest. Squat deep, keeping chest up." },
-                { name: "Floor Press", imgSrc: "watermarked_img_13118164800998038772.jpg", desc: "Lie on back. Press kettlebell up towards ceiling. Switch arms halfway." },
-                { name: "Overhead Press", imgSrc: "watermarked_img_12598842362876677933.jpg", desc: "Stand tall. Press kettlebell overhead. Switch arms halfway." },
-                { name: "Russian Twist", imgSrc: "watermarked_img_3516844235613033842.jpg", desc: "Sit back, feet lifted. Twist kettlebell side to side engaging core." }
-            ],
-            B: [
-                { name: "Single-Arm Row", imgSrc: "watermarked_img_4381995914087896799.jpg", desc: "Hinge forward. Pull kettlebell to your hip. Switch arms halfway." },
-                { name: "Romanian Deadlift", imgSrc: "watermarked_img_7726214413955000255.jpg", desc: "Hinge at hips, keep back straight, slight bend in knees." },
-                { name: "Halo", imgSrc: "watermarked_img_5063359832535050960.jpg", desc: "Hold upside down by horns. Circle closely around head." },
-                { name: "Kettlebell Swing", imgSrc: "watermarked_img_10025283154371174549.jpg", desc: "Hinge hips back, snap forward to swing bell to chest height." }
-            ]
+        /* ------------------------------------------------------------------
+           Program
+           ------------------------------------------------------------------ */
+        const ROUNDS = 3;
+
+        // A movement with more than one variant gets a switch on the workout screen.
+        // `clip` is the file name of the movement's video in videos/ (clip.mp4 plus a clip.jpg poster).
+        const DAYS = {
+            push: {
+                name: 'Push Day',
+                moves: [
+                    {
+                        target: 'Chest', join: ' → ',
+                        variants: [
+                            { name: 'Push Up', clip: 'push-up', cue: 'Hands under shoulders, body in one straight line. Lower your chest to the floor, then push back up.' },
+                            { name: 'Knee Push Up', clip: 'knee-push-up', cue: 'Same push up with your knees on the floor. Drop to this one when full push ups get too hard.' }
+                        ]
+                    },
+                    {
+                        target: 'Front shoulder', join: ' / ',
+                        variants: [
+                            { name: 'Shoulder Press', clip: 'shoulder-press', cue: 'Kettlebell at shoulder height. Press it straight up until your arm is locked out, lower with control. Switch arms.' },
+                            { name: 'Front Raise', clip: 'front-raise', cue: 'Hold the kettlebell with both hands. Raise it in front of you to shoulder height, then lower slowly.' }
+                        ]
+                    },
+                    {
+                        target: 'Triceps',
+                        variants: [
+                            { name: 'Tricep Overhead', clip: 'tricep-overhead', cue: 'Kettlebell overhead in both hands, elbows close to your head. Lower it behind your head, then straighten your arms.' }
+                        ]
+                    }
+                ]
+            },
+            pull: {
+                name: 'Pull Day',
+                moves: [
+                    {
+                        target: 'Back',
+                        variants: [
+                            { name: 'Back Up', clip: 'back-up', cue: 'Lie face down, hands by your ears, elbows wide. Lift your chest off the floor, squeeze your back, then lower slowly.' }
+                        ]
+                    },
+                    {
+                        target: 'Side shoulder',
+                        variants: [
+                            { name: 'Lateral Raises', clip: 'lateral-raises', cue: 'Arm at your side, elbow slightly bent. Raise the kettlebell out to the side up to shoulder height, lower slowly. Switch arms.' }
+                        ]
+                    },
+                    {
+                        target: 'Biceps',
+                        variants: [
+                            { name: 'Bicep Curl', clip: 'bicep-curl', cue: 'Elbow pinned to your side. Curl the kettlebell up to your shoulder, then lower it all the way down. Switch arms.' }
+                        ]
+                    }
+                ]
+            }
         };
 
-        // Configuration
-        const WORK_TIME = 40;
-        const REST_TIME = 20;
-        const TOTAL_ROUNDS = 4;
-        const EXERCISES_PER_ROUND = 4;
-        const CIRCUMFERENCE = 2 * Math.PI * 48; // SVG circle circumference
+        // Odd day of the month = push, even = pull.
+        const dayForDate = date => (date.getDate() % 2 === 1 ? 'push' : 'pull');
+        const moveLabel = move => move.variants.map(v => v.name).join(move.join || ' / ');
 
-        let currentPlan = [];
-        let state = {
-            round: 1,
-            exerciseIndex: 0,
-            isWorkPhase: true,
-            timeLeft: WORK_TIME,
-            isRunning: false,
-            timerId: null,
-            hasStarted: false
-        };
+        /* ------------------------------------------------------------------
+           App
+           ------------------------------------------------------------------ */
+        const $ = id => document.getElementById(id);
+        const views = { home: $('view-home'), workout: $('view-workout'), done: $('view-done') };
 
-        // DOM Elements
-        const views = {
-            setup: document.getElementById('view-setup'),
-            workout: document.getElementById('view-workout'),
-            complete: document.getElementById('view-complete')
-        };
-        const els = {
-            roundDisplay: document.getElementById('round-display'),
-            exerciseNum: document.getElementById('exercise-num-display'),
-            phaseBadge: document.getElementById('phase-badge'),
-            timerContainer: document.getElementById('timer-container'),
-            exImage: document.getElementById('exercise-img'),
-            exName: document.getElementById('current-exercise-name'),
-            exDesc: document.getElementById('current-exercise-desc'),
-            timeDisplay: document.getElementById('time-display'),
-            timerRing: document.getElementById('timer-ring'),
-            nextUpContainer: document.getElementById('next-up-container'),
-            nextUpName: document.getElementById('next-up-name'),
-            playPauseBtn: document.getElementById('play-pause-btn'),
-            playPauseText: document.getElementById('play-pause-text'),
-            playPauseIcon: document.getElementById('play-pause-icon')
-        };
+        let dayKey = null;   // 'push' | 'pull'
+        let steps = [];      // every movement of every round, in order
+        let stepIdx = 0;
+        let picked = {};     // movement index → chosen variant index
 
-        // Initialization
-        function initRing() {
-            els.timerRing.style.strokeDasharray = `${CIRCUMFERENCE} ${CIRCUMFERENCE}`;
-            els.timerRing.style.strokeDashoffset = '0';
+        // Movement videos are rendered from the Remotion project in remotion/ (npm run render).
+        const video = $('wk-video');
+
+        function playClip(clip, label) {
+            if (video.dataset.clip !== clip) {
+                video.dataset.clip = clip;
+                video.poster = `videos/${clip}.jpg`;
+                video.src = `videos/${clip}.mp4`;
+            }
+            video.setAttribute('aria-label', label);
+            video.play().catch(() => {});   // if autoplay is refused, the poster stays up
         }
-        initRing();
 
-        // Start Workout
-        function startWorkout(type) {
-            currentPlan = workouts[type];
-            state = { round: 1, exerciseIndex: 0, isWorkPhase: true, timeLeft: WORK_TIME, isRunning: false, timerId: null, hasStarted: false };
-            
-            views.setup.classList.add('hidden');
-            views.complete.classList.add('hidden');
-            views.workout.classList.remove('hidden');
-
-            updateUI();
-            
-            els.playPauseText.textContent = "Start";
-            els.playPauseIcon.textContent = "▶️";
-            els.phaseBadge.textContent = "READY?";
-            els.phaseBadge.className = "mb-4 text-sm font-black uppercase tracking-widest px-6 py-1.5 rounded-full bg-gray-700 text-white";
+        function show(name) {
+            for (const key in views) views[key].hidden = key !== name;
+            $('btn-exit').hidden = name !== 'workout';
+            if (name !== 'workout') video.pause();
+            if (name === 'home') renderHome();
         }
 
-        // Timer Controls
-        function togglePause() {
-            if (!state.hasStarted) {
-                state.hasStarted = true;
-                state.isRunning = true;
-                updateUI(); 
-                runTimer();
-            } else if (state.isRunning) {
-                state.isRunning = false;
-                clearInterval(state.timerId);
+        function renderHome() {
+            const now = new Date();
+            const todayKey = dayForDate(now);
+            const otherKey = todayKey === 'push' ? 'pull' : 'push';
+            const dateText = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+
+            const card = (key, isToday) => {
+                const day = DAYS[key];
+                const items = day.moves.map((m, i) =>
+                    `<li><span class="num">${i + 1}</span><span class="nm">${moveLabel(m)}</span><span class="tg">${m.target}</span></li>`).join('');
+                return `
+                    <section class="card ${isToday ? 'today' : 'other'}">
+                        <div class="card-head">
+                            <span class="card-title">${day.name}</span>
+                            <span class="badge">${isToday ? 'Today' : (key === 'push' ? 'Odd dates' : 'Even dates')}</span>
+                        </div>
+                        <ul class="moves">${items}</ul>
+                        ${isToday ? `<p class="foot">${ROUNDS} rounds · ${day.moves.length} movements · no timer</p>` : ''}
+                        <button class="btn ${isToday ? 'primary' : 'ghost'}" data-start="${key}">Start ${day.name}</button>
+                    </section>`;
+            };
+
+            views.home.innerHTML = `
+                <div>
+                    <p class="eyebrow">${dateText}</p>
+                    <h1>Today is <em>${DAYS[todayKey].name}</em></h1>
+                    <p class="rule">Odd dates are Push, even dates are Pull.</p>
+                </div>
+                ${card(todayKey, true)}
+                ${card(otherKey, false)}`;
+        }
+
+        function startWorkout(key) {
+            dayKey = key;
+            steps = [];
+            for (let round = 0; round < ROUNDS; round++) {
+                DAYS[key].moves.forEach((move, i) => steps.push({ round, i, move }));
+            }
+            stepIdx = 0;
+            picked = {};
+
+            const perRound = DAYS[key].moves.length;
+            $('wk-progress').innerHTML = Array.from({ length: ROUNDS }, () =>
+                `<div class="rd">${'<span class="sg"></span>'.repeat(perRound)}</div>`).join('');
+
+            show('workout');
+            renderStep(0);
+        }
+
+        // dir: 1 = came from Next, -1 = came from Back, 0 = no slide.
+        function renderStep(dir) {
+            const step = steps[stepIdx], move = step.move;
+            const perRound = DAYS[dayKey].moves.length;
+            const next = steps[stepIdx + 1];
+
+            $('wk-round').innerHTML = `${DAYS[dayKey].name} · Round <b>${step.round + 1}</b> of ${ROUNDS}`;
+            $('wk-move').innerHTML = `Movement <b>${step.i + 1}</b> of ${perRound}`;
+            $('wk-progress').querySelectorAll('.sg').forEach((seg, i) => {
+                seg.className = 'sg' + (i < stepIdx ? ' done' : i === stepIdx ? ' now' : '');
+            });
+            $('wk-target').textContent = move.target;
+
+            const box = $('wk-variants');
+            box.hidden = move.variants.length < 2;
+            box.innerHTML = move.variants.map((v, i) => `<button data-variant="${i}">${v.name}</button>`).join('');
+
+            $('wk-upnext').innerHTML = next
+                ? `Up next: <b>${moveLabel(next.move)}</b>${next.round !== step.round ? ` · Round ${next.round + 1}` : ''}`
+                : 'Last movement of the day.';
+            $('btn-back').disabled = stepIdx === 0;
+            $('btn-next').textContent = next ? 'Next →' : 'Finish';
+
+            renderVariant();
+
+            if (dir) {
+                for (const el of [$('wk-clip'), $('wk-info')]) {
+                    el.classList.remove('swap-r', 'swap-l');
+                    void el.getBoundingClientRect();   // restart the slide
+                    el.classList.add(dir > 0 ? 'swap-r' : 'swap-l');
+                }
+            }
+        }
+
+        function renderVariant() {
+            const step = steps[stepIdx];
+            const chosen = picked[step.i] || 0;
+            const variant = step.move.variants[chosen];
+
+            $('wk-variants').querySelectorAll('button').forEach((btn, i) => btn.setAttribute('aria-pressed', i === chosen));
+            $('wk-name').textContent = variant.name;
+            $('wk-cue').textContent = variant.cue;
+            playClip(variant.clip, `Video of the ${variant.name} movement`);
+        }
+
+        function goNext() {
+            if (stepIdx < steps.length - 1) {
+                stepIdx++;
+                renderStep(1);
             } else {
-                state.isRunning = true;
-                runTimer();
-            }
-            updatePlayPauseButton();
-        }
-
-        function updatePlayPauseButton() {
-            if (state.isRunning) {
-                els.playPauseText.textContent = "Pause";
-                els.playPauseIcon.textContent = "⏸️";
-                els.playPauseBtn.classList.replace('bg-kbPurple', 'bg-gray-700');
-                els.playPauseBtn.classList.replace('hover:bg-kbPurpleHover', 'hover:bg-gray-600');
-            } else {
-                els.playPauseText.textContent = "Resume";
-                els.playPauseIcon.textContent = "▶️";
-                els.playPauseBtn.classList.replace('bg-gray-700', 'bg-kbPurple');
-                els.playPauseBtn.classList.replace('hover:bg-gray-600', 'hover:bg-kbPurpleHover');
+                $('done-title').textContent = `${DAYS[dayKey].name} done`;
+                $('done-sub').textContent = `${ROUNDS} rounds, ${steps.length} sets. Nice work.`;
+                show('done');
             }
         }
 
-        function runTimer() {
-            clearInterval(state.timerId);
-            state.timerId = setInterval(() => {
-                if(state.timeLeft > 0) {
-                    state.timeLeft--;
-                    updateTimeDisplay();
-                } else {
-                    handlePhaseChange();
-                }
-            }, 1000);
-        }
-
-        // Phase Logic
-        function handlePhaseChange() {
-            if (state.isWorkPhase) {
-                // To Rest Phase
-                state.isWorkPhase = false;
-                state.timeLeft = REST_TIME;
-                
-                if (state.exerciseIndex === EXERCISES_PER_ROUND - 1 && state.round === TOTAL_ROUNDS) {
-                    finishWorkout();
-                    return;
-                }
-            } else {
-                // To Work Phase
-                state.isWorkPhase = true;
-                state.timeLeft = WORK_TIME;
-                
-                if (state.exerciseIndex < EXERCISES_PER_ROUND - 1) {
-                    state.exerciseIndex++;
-                } else {
-                    state.exerciseIndex = 0;
-                    state.round++;
-                }
+        function goBack() {
+            if (stepIdx > 0) {
+                stepIdx--;
+                renderStep(-1);
             }
-            updateUI();
         }
 
-        function skipPhase() {
-            if (!state.hasStarted) {
-                togglePause();
-                return;
-            }
-            handlePhaseChange();
-        }
+        views.home.addEventListener('click', e => {
+            const btn = e.target.closest('[data-start]');
+            if (btn) startWorkout(btn.dataset.start);
+        });
+        $('wk-variants').addEventListener('click', e => {
+            const btn = e.target.closest('[data-variant]');
+            if (!btn) return;
+            picked[steps[stepIdx].i] = Number(btn.dataset.variant);   // remembered for the later rounds
+            renderVariant();
+        });
+        $('btn-next').addEventListener('click', goNext);
+        $('btn-back').addEventListener('click', goBack);
+        $('btn-exit').addEventListener('click', () => show('home'));
+        $('btn-home').addEventListener('click', () => show('home'));
 
-        // UI Updates
-        function updateUI() {
-            const currentEx = currentPlan[state.exerciseIndex];
-            
-            els.roundDisplay.textContent = `${state.round} / ${TOTAL_ROUNDS}`;
-            els.exerciseNum.textContent = `${state.exerciseIndex + 1} / ${EXERCISES_PER_ROUND}`;
-            
-            // Set image for the current exercise
-            els.exImage.src = currentEx.imgSrc;
-            
-            if (state.isWorkPhase && state.hasStarted) {
-                // WORK MODE
-                els.phaseBadge.textContent = "WORK";
-                els.phaseBadge.className = "mb-4 text-sm font-black uppercase tracking-widest px-6 py-1.5 rounded-full bg-kbPurple text-white shadow-[0_0_15px_rgba(155,89,182,0.6)]";
-                els.exName.textContent = currentEx.name;
-                els.exDesc.textContent = currentEx.desc;
-                els.timerContainer.classList.remove('rest-phase');
-                els.timerRing.classList.replace('text-restColor', 'text-kbPurple');
-                els.nextUpContainer.classList.add('opacity-0');
-                
-            } else if (!state.isWorkPhase && state.hasStarted) {
-                // REST MODE
-                els.phaseBadge.textContent = "REST";
-                els.phaseBadge.className = "mb-4 text-sm font-black uppercase tracking-widest px-6 py-1.5 rounded-full bg-restColor text-white shadow-[0_0_15px_rgba(243,156,18,0.6)]";
-                els.exName.textContent = "Rest & Breathe";
-                els.exDesc.textContent = "Shake it out. Prepare for the next movement.";
-                els.timerContainer.classList.add('rest-phase');
-                els.timerRing.classList.replace('text-kbPurple', 'text-restColor');
-                
-                // Next Up text
-                let nextName = "";
-                if (state.exerciseIndex < EXERCISES_PER_ROUND - 1) {
-                    nextName = currentPlan[state.exerciseIndex + 1].name;
-                } else {
-                    nextName = currentPlan[0].name + ` (Round ${state.round + 1})`;
-                }
-                els.nextUpName.textContent = nextName;
-                els.nextUpContainer.classList.remove('opacity-0');
-                
-            } else if (!state.hasStarted) {
-                // INITIAL LOAD
-                els.exName.textContent = currentEx.name;
-                els.exDesc.textContent = currentEx.desc;
-                els.timerContainer.classList.remove('rest-phase');
-            }
+        document.addEventListener('keydown', e => {
+            if (views.workout.hidden) return;
+            if (e.key === 'ArrowRight') goNext();
+            if (e.key === 'ArrowLeft') goBack();
+        });
+        // The page may stay open past midnight: refresh "today" when it comes back into view.
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !views.home.hidden) renderHome();
+        });
 
-            updateTimeDisplay();
-        }
-
-        function updateTimeDisplay() {
-            els.timeDisplay.textContent = state.timeLeft;
-            const total = state.isWorkPhase ? WORK_TIME : REST_TIME;
-            const percent = state.timeLeft / total;
-            const offset = CIRCUMFERENCE - (percent * CIRCUMFERENCE);
-            els.timerRing.style.strokeDashoffset = offset;
-        }
-
-        function finishWorkout() {
-            clearInterval(state.timerId);
-            views.workout.classList.add('hidden');
-            views.complete.classList.remove('hidden');
-        }
-
-        function resetApp() {
-            clearInterval(state.timerId);
-            state.isRunning = false;
-            state.hasStarted = false;
-            views.workout.classList.add('hidden');
-            views.complete.classList.add('hidden');
-            views.setup.classList.remove('hidden');
-            updatePlayPauseButton(); // reset button visuals
-        }
-
+        show('home');
     </script>
 </body>
 </html>
